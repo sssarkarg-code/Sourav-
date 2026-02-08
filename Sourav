@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Love Website 💖</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    overflow:hidden;
+}
+.heart{ 
+    position: fixed; 
+    bottom: -20px; 
+    font-size: 20px; 
+    animation: floatUp 6s linear infinite; 
+    opacity:0.8; 
+}
+@keyframes floatUp{ 
+    0%{ transform: translateY(0) scale(1); opacity:0.8; } 
+    100%{ transform: translateY(-110vh) scale(1.5); opacity:0; } 
+}
+header{ padding:30px; color:white; font-size:32px; font-weight:bold; }
+.container{ margin-top:60px; }
+input{ padding:12px; border-radius:10px; border:none; width:220px; font-size:16px; }
+button{ padding:12px 25px; border:none; border-radius:10px; background:#ff4b6e; color:white; font-size:16px; cursor:pointer; margin:8px; }
+#loveMessage{ margin-top:40px; font-size:26px; color:white; display:none; padding:20px; }
+.secretPage{ display:none; margin-top:40px; font-size:24px; color:white; padding:20px; transition: all 0.6s ease; position:relative; }
+.secretPage.animate{
+    animation: secretPop 0.6s ease forwards;
+}
+@keyframes secretPop{
+    0%{ transform: scale(0.8); opacity:0; }
+    50%{ transform: scale(1.2); opacity:1; }
+    100%{ transform: scale(1); opacity:1; }
+}
+.loveBox{ margin-top:30px; font-size:20px; color:white; }
+footer{ margin-top:120px; padding:20px; color:white; }
+</style>
+</head>
+<body>
+
+<!-- YouTube Player -->
+<div id="ytPlayer" style="display:none;"></div>
+
+<header>💖 ভালোবাসার পেজ 💖</header>
+<div class="container">
+<h2>রিমি 💕</h2>
+<input type="text" id="nameInput" value="রিমি">
+<br>
+<button onclick="openLovePage()">Love Message</button>
+<button onclick="openSecretPage()">💌 Secret Message</button>
+<button onclick="playSong()">🔊 Sound On</button>
+
+<div id="loveMessage"></div>
+
+<!-- Secret Message -->
+<div id="secretPage" class="secretPage">
+💌 রিমি, <br><br>
+তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায়। <br>
+তোমার হাসি আমার হৃদয়কে আনন্দে ভরিয়ে দেয়। <br>
+প্রতিদিন তোমাকে চিন্তায় রাখি, তোমার জন্যই সব কিছু করি। 💖<br>
+তুমি ছাড়া আমি অসম্পূর্ণ। 🌹
+</div>
+
+<div class="loveBox">
+🌹 ভালোবাসা মানে বিশ্বাস<br>
+🌹 ভালোবাসা মানে যত্ন<br>
+🌹 ভালোবাসা মানে পাশে থাকা
+</div>
+</div>
+
+<footer>Made with ❤️ for Rimi | 2026</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// YouTube Player Setup
+let player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('ytPlayer', {
+        height: '0',
+        width: '0',
+        videoId: 'C3Pb-jxMv2k', // Arijit Singh – Kesariya
+        playerVars: {
+            'autoplay': 0,
+            'loop': 1,
+            'playlist': 'C3Pb-jxMv2k'
+        },
+        events: { 'onReady': onPlayerReady }
+    });
+}
+function onPlayerReady(event){}
+
+// Play song
+function playSong(){
+    if(player && player.playVideo){ player.playVideo(); }
+}
+
+// Love & Secret Message
+function openLovePage(){
+    const secret = document.getElementById("secretPage");
+    secret.style.display="none";
+    secret.classList.remove("animate");
+
+    const love = document.getElementById("loveMessage");
+    love.style.display="block";
+    love.innerHTML = "💖 " + document.getElementById("nameInput").value + ", তুমি আমার কাছে খুব স্পেশাল 💖<br>🌹 সবসময় ভালো থেকো 🌹";
+}
+
+function openSecretPage(){
+    const love = document.getElementById("loveMessage");
+    love.style.display="none";
+
+    const secret = document.getElementById("secretPage");
+    secret.style.display="block";
+    secret.classList.remove("animate");
+    void secret.offsetWidth;
+    secret.classList.add("animate");
+
+    // ছোট হার্ট ফ্লোটিং এফেক্ট
+    for(let i=0; i<20; i++){
+        setTimeout(createFloatingHeart, i*100);
+    }
+}
+
+// Floating Hearts
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },6000);
+}
+
+// Small hearts for secret message
+function createFloatingHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💝";
+    heart.style.left = (50 + Math.random()*20 - 10) + "vw"; // Secret area থেকে
+    heart.style.bottom = "50px";
+    heart.style.fontSize = (Math.random()*15 + 10) + "px";
+    heart.style.animationDuration = (Math.random()*2 + 2) + "s";
+    heart.style.opacity = 0.9;
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },4000);
+}
+
+// Continuous floating hearts
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
